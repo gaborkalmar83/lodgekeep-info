@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lodgekeep.kalmarium.com/sitemap.xml
