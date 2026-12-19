@@ -24,11 +24,12 @@ FEATURES = [
     ("One chat for every model", "A single chat screen, whichever model is behind it. Switch between your own server and a cloud provider without changing how you work."),
     ("Your home network", "Point the app at Ollama, LM Studio, llama.cpp or Open WebUI running on a laptop, desktop or NAS on your local network. Your messages go to that machine and nowhere else."),
     ("Cloud with your own key", "Prefer a hosted model? Add your own API key for Anthropic or Azure. The key is stored in the Android Keystore, and you pay the provider directly."),
+    ("Models on the phone", "Download a small open model (Apache 2.0, from huggingface.co) and chat with it on the phone itself, with no network. Speed and quality depend on your phone."),
+    ("Share on your network", "Start sharing when you want to: a browser or another app on your Wi-Fi can chat with a model on the phone or on your laptop, through a simple web page or an OpenAI-compatible API, protected by an access code. It is off until you start it."),
     ("No account", "There is no sign-up and no Lodgekeep server. Chats and settings stay on your device."),
     ("Free with ads", "Lodgekeep is free and shows ads from Google AdMob. An optional one-time Remove ads purchase is planned through Google Play."),
 ]
 PLANNED = [
-    "Models that run on the phone itself",
     "Voice input and spoken answers",
     "Web search",
     "Chatting with your own files",
@@ -41,7 +42,7 @@ FAQ = [
     ("What does it cost?",
      "The app is free and shows ads. A one-time Remove ads purchase is planned. Cloud providers bill you directly for what you use; a model on your own hardware costs only your own electricity."),
     ("Can it run a model on the phone itself?",
-     "Not yet. This is version 0.1.0, an early build. Models on the phone are planned, along with voice, web search and chatting with files, but none of these are available today."),
+     "Yes, small ones. In Settings you can download a model (a few hundred megabytes to about 2 GB) and chat with it with no network. Small models are quick but make mistakes, and speed depends on your phone. Voice, web search and chatting with files are planned but not available today."),
     ("Are the answers correct?",
      "Not always. AI models can be wrong, out of date or make things up, so check anything important before you rely on it."),
 ]
@@ -178,7 +179,7 @@ def privacy():
 <p><strong>Who we are.</strong> Lodgekeep is published by Kalmarium Services B.V., the Netherlands ("we"). Contact: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 
 <h2>1. Summary</h2>
-<p>Lodgekeep has no accounts and we run no server that receives your chats. Your chats and settings stay on your device. The app sends your messages only to the server you set up: your own machine on your local network, or a cloud provider (Anthropic or Azure) using your own API key. The free version shows ads from Google AdMob, which collects some device data but not the content of your messages.</p>
+<p>Lodgekeep has no accounts and we run no server that receives your chats. Your chats and settings stay on your device. The app sends your messages only to the model you choose: a model running on the phone itself, your own machine on your local network, or a cloud provider (Anthropic or Azure) using your own API key. The free version shows ads from Google AdMob, which collects some device data but not the content of your messages.</p>
 
 <h2>2. Data that stays on your device</h2>
 <p>Your conversations, the list of servers you configure and your settings are stored on your phone. API keys are stored in the Android Keystore. Uninstalling the app removes this data from the device. If Android backup is switched on for your phone, Android may include app data in your Google backup.</p>
@@ -186,6 +187,10 @@ def privacy():
 <h2>3. Data that leaves your device</h2>
 <h3>Messages to the servers you choose</h3>
 <p>When you send a message, the app sends it, with the conversation so far, to the server you selected. We do not choose or add any destination ourselves. If you select a server on your own network (for example Ollama, LM Studio, llama.cpp or Open WebUI), the data goes to that machine and its owner, usually you. If you select Anthropic or Azure with your own API key, the data goes to that provider and is handled under that provider's terms and privacy policy. Please read them before use. We do not receive a copy.</p>
+<h3>Model downloads</h3>
+<p>If you tap Download for a model on the phone, the app fetches that file from huggingface.co. Like any web request, it carries your network address; no chat text, account or device id is sent. The file is checked against its published size and fingerprint and stored in the app's private folder, and you can delete it in the app.</p>
+<h3>Share on my network</h3>
+<p>Sharing is off until you start it. While it runs, the phone answers requests that carry the access code, from this phone only or from devices on your local network, as you choose. Messages pass between the phone and the device you let in. Nothing goes to us. The connection is plain http inside your network, so do not share on public Wi-Fi. Cloud keys are never shared. Sharing stops when you stop it or close the app process.</p>
 <h3>Advertising</h3>
 <p>Ads are served by Google AdMob. Google receives your advertising ID, device information (such as model, operating system version and app version), approximate location derived from your network address, and how you interact with ads. It does not receive the content of your messages. In the EEA, the UK and Switzerland you are asked for consent through Google's consent message before personalised ads are used, and you can change your choice later in the app's privacy options. You can also reset or delete your advertising ID in Android settings. A one-time Remove ads purchase is planned; it will remove ads and this data use. Google's policy: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</p>
 <h3>Purchases</h3>
@@ -198,6 +203,7 @@ def privacy():
 <ul>
 <li>Network access: to reach the servers you configure and to load ads.</li>
 <li>Network state: to check whether a connection is available.</li>
+<li>Foreground service and notifications: while you share on your network, a notification shows that it is on and lets you stop it.</li>
 </ul>
 
 <h2>6. Children</h2>
