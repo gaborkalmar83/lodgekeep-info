@@ -48,15 +48,15 @@ h3{font-size:1.05rem;margin:1.6rem 0 .4rem}
 <header class="top"><div class="wrap"><a class="mark" href="/">CUMULOCALUS</a></div></header>
 <main><div class="wrap" style="padding-top:2rem;padding-bottom:1rem">
 <h1>Cumulocalus - Privacy Policy</h1>
-<p>Last updated: 2026-12-23. Applies to Cumulocalus for Android, version 0.2.0 and later.</p>
+<p>Last updated: 2026-12-23. Applies to Cumulocalus for Android, iPhone and iPad, version 0.2.0 and later. Where the iPhone and iPad version differs, this page says so.</p>
 <p><strong>Who we are.</strong> Cumulocalus is published by Kalmarium Services B.V., the Netherlands ("we"). Contact: <a href="mailto:kalmariumservices@gmail.com">kalmariumservices@gmail.com</a>.</p>
 
 <h2>1. Summary</h2>
 <p>Cumulocalus has no accounts, and we run no server that receives your chats. What you write is stored encrypted on your device and is sent only to the models, search services and tool servers you set up yourself. The free version shows a small banner from Google AdMob, which receives some device data but never your messages. The app has no analytics of our own.</p>
 
 <h2>2. Data that stays on your device</h2>
-<p>Chats, settings, saved prompts, tasks, crash reports and the activity log are stored on your phone only, encrypted with AES-256. The key is protected by the Android Keystore. API keys and access tokens are encrypted separately with their own key. Downloaded models are public files and are not encrypted. The app is excluded from Android cloud backup and from transfer to a new phone.</p>
-<p>The activity log keeps, for 30 days, which address the app contacted, when, for what purpose and how many bytes were sent. It never holds the content. It covers requests made by the app's own code, not those of the Google software for ads and purchases, and it leaves the phone only if you export it. Exported files are not encrypted.</p>
+<p>Chats, settings, saved prompts, tasks, crash reports and the activity log are stored on your phone only, encrypted with AES-256. The key is protected by the Android Keystore, or by the Keychain on iPhone and iPad. API keys and access tokens are encrypted separately with their own key. Downloaded models are public files and are not encrypted. The app is excluded from Android cloud backup and from transfer to a new phone. On iPhone and iPad the key never leaves the device, so a copy in a backup cannot be read on another device.</p>
+<p>The activity log keeps, for 30 days, which address the app contacted, when, for what purpose and how many bytes were sent. It never holds the content. It covers requests made by the app's own code, not those of the Google or Apple software for ads and purchases, and it leaves the phone only if you export it. Exported files are not encrypted.</p>
 
 <h2>3. Data that leaves your device</h2>
 <h3>Messages to the models you choose</h3>
@@ -74,12 +74,14 @@ h3{font-size:1.05rem;margin:1.6rem 0 .4rem}
 <h3>Share on my network</h3>
 <p>Sharing is off until you start it. While it runs, the phone answers requests that carry the access code, from this phone only or from devices on your local network, as you choose. Messages pass between the phone and the device you let in, and nothing goes to us. Chats made in that browser are stored in that browser. Do not share on public Wi-Fi.</p>
 <h3>Advertising</h3>
-<p>The free version shows ads from Google AdMob. The app does not use the Android advertising ID and always asks for ads that are not based on you. Google still receives your network address and the approximate location derived from it, device information, an app-level identifier, and how you interact with ads, to show ads, limit their number and prevent fraud. It does not receive your messages. Where the law requires it, you are asked for consent first, and you can change your choice in the app's settings. The one-time Remove ads purchase stops the ads and this data use. Google's policy: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</p>
+<p>The free version shows ads from Google AdMob. The app does not use the advertising ID of your device and always asks for ads that are not based on you. Google still receives your network address and the approximate location derived from it, device information, an app-level identifier, and how you interact with ads, to show ads, limit their number and prevent fraud. It does not receive your messages. Where the law requires it, you are asked for consent first, and you can change your choice in the app's settings. The one-time Remove ads purchase stops the ads and this data use. Google's policy: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</p>
 <h3>Purchases</h3>
-<p>Remove ads is processed by Google Play. We never see your payment details, only that the purchase exists.</p>
+<p>Remove ads is processed by Google Play, or by the App Store on iPhone and iPad. We never see your payment details, only that the purchase exists.</p>
 <h3>Reports you send us</h3>
 <p>You can report an AI answer or send a problem report. Your own mail app opens with the text filled in, and nothing is sent until you send the mail. A report of an answer holds your reason, your note, the model name and that one answer. A problem report holds the app version, device model, the last crash and a short technical log, without chat text or keys. We use these mails only to handle your report and delete them when that is done.</p>
 
+<h3>iPhone and iPad</h3>
+<p>The first version for iPhone and iPad has no models on the device, no voice, no file attachments and no Share on my network, so those parts of this page do not apply there. Tasks run only while the app is open. The app asks for access to your local network only to reach servers you add or search for, and it never asks to track you.</p>
 <h2>4. AI transparency</h2>
 <p>Answers are generated by the AI model you choose, not by us. They can be wrong, out of date or invented, and should not replace professional advice. Check anything important. Every answer has a report button.</p>
 
@@ -118,7 +120,7 @@ h3{font-size:1.05rem;margin:1.6rem 0 .4rem}
 <li><a href="https://apps.kalmarium.com/?utm_source=cumulocalus&amp;utm_medium=footer">All Kalmarium apps</a></li>
 </ul>
 <p>Cumulocalus is published by Kalmarium Services B.V., the Netherlands. Version 0.2.0 is an early build.</p>
-<p class="tm">Google Play and the Google Play logo are trademarks of Google LLC.</p>
+<p class="tm">Google Play and the Google Play logo are trademarks of Google LLC. App Store, iPhone and iPad are trademarks of Apple Inc.</p>
 </div></footer>
 </body>
 </html>
