@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lodgekeep - Private AI Chat for Your Own Models</title>
-<meta name="description" content="Lodgekeep is a private AI chat app: one chat for models on your own server or laptop (Ollama, LM Studio, llama.cpp, Open WebUI) or a cloud model with your own key.">
-<link rel="canonical" href="https://lodgekeep.kalmarium.com/">
+<title>Cumulocalus - Private AI Chat for Your Own Models</title>
+<meta name="description" content="Cumulocalus is a private AI chat app: one chat for models on your own server or laptop (Ollama, LM Studio, llama.cpp, Open WebUI) or a cloud model with your own key.">
+<link rel="canonical" href="https://cumulocalus.kalmarium.com/">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://lodgekeep.kalmarium.com/">
-<meta property="og:title" content="Lodgekeep - Private AI Chat for Your Own Models">
-<meta property="og:description" content="Lodgekeep is a private AI chat app: one chat for models on your own server or laptop (Ollama, LM Studio, llama.cpp, Open WebUI) or a cloud model with your own key.">
-<meta property="og:image" content="https://lodgekeep.kalmarium.com/og-image.jpg">
+<meta property="og:url" content="https://cumulocalus.kalmarium.com/">
+<meta property="og:title" content="Cumulocalus - Private AI Chat for Your Own Models">
+<meta property="og:description" content="Cumulocalus is a private AI chat app: one chat for models on your own server or laptop (Ollama, LM Studio, llama.cpp, Open WebUI) or a cloud model with your own key.">
+<meta property="og:image" content="https://cumulocalus.kalmarium.com/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
 <style>:root{--bg:#F4F1EA;--surface:#EBE6DA;--ink:#1A1A18;--muted:#55524A;--accent:#7A2E2A;--line:#D6D0C2;--onaccent:#F4F1EA}
@@ -46,13 +46,13 @@ h3{font-size:1.05rem;margin:1.6rem 0 .4rem}
 {
  "@context": "https://schema.org",
  "@type": "MobileApplication",
- "@id": "https://lodgekeep.kalmarium.com/#app",
- "name": "Lodgekeep",
+ "@id": "https://cumulocalus.kalmarium.com/#app",
+ "name": "Cumulocalus",
  "operatingSystem": "Android",
  "applicationCategory": "CommunicationApplication",
- "description": "Lodgekeep is a private AI chat app: one chat for models on your own server or laptop (Ollama, LM Studio, llama.cpp, Open WebUI) or a cloud model with your own key.",
- "url": "https://lodgekeep.kalmarium.com/",
- "installUrl": "https://play.google.com/store/apps/details?id=com.kalmarium.lodgekeep",
+ "description": "Cumulocalus is a private AI chat app: one chat for models on your own server or laptop (Ollama, LM Studio, llama.cpp, Open WebUI) or a cloud model with your own key.",
+ "url": "https://cumulocalus.kalmarium.com/",
+ "installUrl": "https://play.google.com/store/apps/details?id=com.kalmarium.cumulocalus",
  "offers": {
   "@type": "Offer",
   "price": "0",
@@ -76,15 +76,15 @@ h3{font-size:1.05rem;margin:1.6rem 0 .4rem}
    "name": "Can I use the models on my laptop or home server?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes, that is a main purpose of the app. If a server such as Ollama, LM Studio, llama.cpp or Open WebUI is reachable from your phone on the same network, you can add its address in Lodgekeep and chat with the models it runs. You need to set the server up and allow connections from your network yourself."
+    "text": "Yes, that is a main purpose of the app. If a server such as Ollama, LM Studio, llama.cpp or Open WebUI is reachable from your phone on the same network, you can add its address in Cumulocalus and chat with the models it runs. You need to set the server up and allow connections from your network yourself."
    }
   },
   {
    "@type": "Question",
-   "name": "Does Lodgekeep send my chats anywhere?",
+   "name": "Does Cumulocalus send my chats anywhere?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Only to the server you configure. With your own LAN server, messages go to that machine. With Anthropic or Azure, they go to that provider using your key, and the provider's terms apply. We run no server that receives your chats and add no analytics of our own. The ads library from Google AdMob collects some device data, described in the privacy policy, but not your message content."
+    "text": "Only to the services you set up. With your own LAN server, messages go to that machine. With Anthropic or Azure, they go to that provider using your key, and the provider's terms apply. We run no server that receives your chats and add no analytics of our own. The ads library from Google AdMob collects some device data, described in the privacy policy, but not your message content."
    }
   },
   {
@@ -92,7 +92,7 @@ h3{font-size:1.05rem;margin:1.6rem 0 .4rem}
    "name": "What does it cost?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "The app is free and shows ads. A one-time Remove ads purchase is planned. Cloud providers bill you directly for what you use; a model on your own hardware costs only your own electricity."
+    "text": "The app is free and shows one small ad banner. A one-time Remove ads purchase turns it off. Cloud providers bill you directly for what you use; a model on your own hardware costs only your own electricity."
    }
   },
   {
@@ -100,7 +100,7 @@ h3{font-size:1.05rem;margin:1.6rem 0 .4rem}
    "name": "Can it run a model on the phone itself?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes, small ones. In Settings you can download a model (a few hundred megabytes to about 2 GB) and chat with it with no network. Small models are quick but make mistakes, and speed depends on your phone. Voice, web search and chatting with files are planned but not available today."
+    "text": "Yes, small ones. In Settings you can download a model (a few hundred megabytes to about 2 GB) and chat with it with no network. Small models are quick but make mistakes, and speed depends on your phone."
    }
   },
   {
@@ -117,36 +117,31 @@ h3{font-size:1.05rem;margin:1.6rem 0 .4rem}
 <script defer src="https://overwatch.kalmarium.com/h.js" data-app="lodgekeep"></script>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="mark" href="/">LODGEKEEP</a></div></header>
+<header class="top"><div class="wrap"><a class="mark" href="/">CUMULOCALUS</a></div></header>
 <main>
 <div class="hero"><div class="wrap">
-<h1>Lodgekeep - Private AI Chat</h1>
+<h1>Cumulocalus - Private AI Chat</h1>
 <p class="lead">Your own AI. On your phone, on your server, under your control.</p>
-<p><a class="btn soon" href="https://play.google.com/store/apps/details?id=com.kalmarium.lodgekeep&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dhero" rel="noopener">Coming soon to Google Play</a></p>
-<p class="note">Version 0.1.0 is an early build for Android.</p>
+<p><a class="btn soon" href="https://play.google.com/store/apps/details?id=com.kalmarium.cumulocalus&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dhero" rel="noopener">Coming soon to Google Play</a></p>
+<p class="note">Version 0.2.0 is an early build for Android.</p>
 </div></div>
 <section><div class="wrap"><h2>What it does</h2>
 <ul class="grid">
-<li><strong>One chat for every model</strong><span>A single chat screen, whichever model is behind it. Switch between your own server and a cloud provider without changing how you work.</span></li>
-<li><strong>Your home network</strong><span>Point the app at Ollama, LM Studio, llama.cpp or Open WebUI running on a laptop, desktop or NAS on your local network. Your messages go to that machine and nowhere else.</span></li>
-<li><strong>Cloud with your own key</strong><span>Prefer a hosted model? Add your own API key for Anthropic or Azure. The key is stored in the Android Keystore, and you pay the provider directly.</span></li>
-<li><strong>Models on the phone</strong><span>Download a small open model (Apache 2.0, from huggingface.co) and chat with it on the phone itself, with no network. Speed and quality depend on your phone.</span></li>
-<li><strong>Share on your network</strong><span>Start sharing when you want to: a browser or another app on your Wi-Fi can chat with a model on the phone or on your laptop, through a simple web page or an OpenAI-compatible API, protected by an access code. It is off until you start it.</span></li>
-<li><strong>No account</strong><span>There is no sign-up and no Lodgekeep server. Chats and settings stay on your device.</span></li>
-<li><strong>Free with ads</strong><span>Lodgekeep is free and shows ads from Google AdMob. An optional one-time Remove ads purchase is planned through Google Play.</span></li>
+<li><strong>One chat for every model</strong><span>A single chat screen, whichever model is behind it: a small one on the phone, one on your own server, or a cloud model with your own key. A line under the message box says where your words will go.</span></li>
+<li><strong>Your home network</strong><span>Point the app at Ollama, LM Studio, llama.cpp or Open WebUI on a laptop, desktop or NAS. Your messages go to that machine.</span></li>
+<li><strong>Cloud with your own key</strong><span>Add your own API key for Anthropic or Azure. The key is encrypted on the phone, and you pay the provider directly.</span></li>
+<li><strong>Encrypted on the phone</strong><span>Chats, settings, tasks and logs are encrypted with AES-256. There is no account and no server of ours. One red button erases everything.</span></li>
+<li><strong>See what it talks to</strong><span>Activity lists every domain and IP address the app&#x27;s own code reached, for the whole app or one chat, with export. Google&#x27;s ads and store software cannot be itemised, and the app says so.</span></li>
+<li><strong>Tools and tasks</strong><span>Connect tool servers (MCP): the model asks before it uses a tool, unless you trust the server. Schedule a question for every hour, day or week.</span></li>
+<li><strong>Voice, files and web search</strong><span>Dictate or talk hands-free, attach files, and search the web through your own SearXNG server or your own Brave Search key.</span></li>
+<li><strong>Share on your network</strong><span>A browser on your Wi-Fi can chat through the phone, protected by an access code. It is off until you start it.</span></li>
+<li><strong>Free with one small banner</strong><span>The banner comes from Google AdMob, uses no advertising ID and is never inside a chat. A one-time purchase, Remove ads, turns it off.</span></li>
 </ul></div></section>
-<section><div class="wrap"><h2>On the roadmap</h2>
-<div class="planned"><p>These are planned and not available in version 0.1.0:</p>
-<ul>
-<li>Voice input and spoken answers</li>
-<li>Web search</li>
-<li>Chatting with your own files</li>
-</ul></div></div></section>
 <section><div class="wrap"><h2>Questions</h2>
-<details><summary>Can I use the models on my laptop or home server?</summary><p>Yes, that is a main purpose of the app. If a server such as Ollama, LM Studio, llama.cpp or Open WebUI is reachable from your phone on the same network, you can add its address in Lodgekeep and chat with the models it runs. You need to set the server up and allow connections from your network yourself.</p></details>
-<details><summary>Does Lodgekeep send my chats anywhere?</summary><p>Only to the server you configure. With your own LAN server, messages go to that machine. With Anthropic or Azure, they go to that provider using your key, and the provider&#x27;s terms apply. We run no server that receives your chats and add no analytics of our own. The ads library from Google AdMob collects some device data, described in the privacy policy, but not your message content.</p></details>
-<details><summary>What does it cost?</summary><p>The app is free and shows ads. A one-time Remove ads purchase is planned. Cloud providers bill you directly for what you use; a model on your own hardware costs only your own electricity.</p></details>
-<details><summary>Can it run a model on the phone itself?</summary><p>Yes, small ones. In Settings you can download a model (a few hundred megabytes to about 2 GB) and chat with it with no network. Small models are quick but make mistakes, and speed depends on your phone. Voice, web search and chatting with files are planned but not available today.</p></details>
+<details><summary>Can I use the models on my laptop or home server?</summary><p>Yes, that is a main purpose of the app. If a server such as Ollama, LM Studio, llama.cpp or Open WebUI is reachable from your phone on the same network, you can add its address in Cumulocalus and chat with the models it runs. You need to set the server up and allow connections from your network yourself.</p></details>
+<details><summary>Does Cumulocalus send my chats anywhere?</summary><p>Only to the services you set up. With your own LAN server, messages go to that machine. With Anthropic or Azure, they go to that provider using your key, and the provider&#x27;s terms apply. We run no server that receives your chats and add no analytics of our own. The ads library from Google AdMob collects some device data, described in the privacy policy, but not your message content.</p></details>
+<details><summary>What does it cost?</summary><p>The app is free and shows one small ad banner. A one-time Remove ads purchase turns it off. Cloud providers bill you directly for what you use; a model on your own hardware costs only your own electricity.</p></details>
+<details><summary>Can it run a model on the phone itself?</summary><p>Yes, small ones. In Settings you can download a model (a few hundred megabytes to about 2 GB) and chat with it with no network. Small models are quick but make mistakes, and speed depends on your phone.</p></details>
 <details><summary>Are the answers correct?</summary><p>Not always. AI models can be wrong, out of date or make things up, so check anything important before you rely on it.</p></details>
 </div></section>
 </main>
@@ -154,17 +149,17 @@ h3{font-size:1.05rem;margin:1.6rem 0 .4rem}
 <p><a href="/privacy-policy.html">Privacy policy</a> - Contact: <a href="mailto:kalmariumservices@gmail.com">kalmariumservices@gmail.com</a></p>
 <p><strong>More from Kalmarium</strong></p>
 <ul>
-<li><a href="https://tutor.kalmarium.com/?utm_source=lodgekeep&amp;utm_medium=footer&amp;utm_campaign=sister">Bilingua Tutor</a> - AI language tutor with a grammar map</li>
-<li><a href="https://bilingua.kalmarium.com/?utm_source=lodgekeep&amp;utm_medium=footer&amp;utm_campaign=sister">Bilingua</a> - bilingual book reader</li>
-<li><a href="https://intercom.kalmarium.com/?utm_source=lodgekeep&amp;utm_medium=footer&amp;utm_campaign=sister">Lazy Intercom</a> - family intercom app</li>
-<li><a href="https://netcheck.kalmarium.com/?utm_source=lodgekeep&amp;utm_medium=footer&amp;utm_campaign=sister">Ultimate Network Troubleshooter</a> - WiFi analyzer and network tools</li>
-<li><a href="https://prep4cert.kalmarium.com/?utm_source=lodgekeep&amp;utm_medium=footer&amp;utm_campaign=sister">Prep 4 Cert</a> - Microsoft exam practice</li>
-<li><a href="https://lingua.kalmarium.com/?utm_source=lodgekeep&amp;utm_medium=footer&amp;utm_campaign=sister">Lingua Pairs</a> - language memory game</li>
-<li><a href="https://knowdrop.kalmarium.com/?utm_source=lodgekeep&amp;utm_medium=footer&amp;utm_campaign=sister">Knowdrop</a> - daily trivia quiz</li>
-<li><a href="https://tankageddon.kalmarium.com/?utm_source=lodgekeep&amp;utm_medium=footer&amp;utm_campaign=sister">Tankageddon</a> - offline tank shooter</li>
-<li><a href="https://apps.kalmarium.com/?utm_source=lodgekeep&amp;utm_medium=footer">All Kalmarium apps</a></li>
+<li><a href="https://tutor.kalmarium.com/?utm_source=cumulocalus&amp;utm_medium=footer&amp;utm_campaign=sister">Bilingua Tutor</a> - AI language tutor with a grammar map</li>
+<li><a href="https://bilingua.kalmarium.com/?utm_source=cumulocalus&amp;utm_medium=footer&amp;utm_campaign=sister">Bilingua</a> - bilingual book reader</li>
+<li><a href="https://intercom.kalmarium.com/?utm_source=cumulocalus&amp;utm_medium=footer&amp;utm_campaign=sister">Lazy Intercom</a> - family intercom app</li>
+<li><a href="https://netcheck.kalmarium.com/?utm_source=cumulocalus&amp;utm_medium=footer&amp;utm_campaign=sister">Ultimate Network Troubleshooter</a> - WiFi analyzer and network tools</li>
+<li><a href="https://prep4cert.kalmarium.com/?utm_source=cumulocalus&amp;utm_medium=footer&amp;utm_campaign=sister">Prep 4 Cert</a> - Microsoft exam practice</li>
+<li><a href="https://lingua.kalmarium.com/?utm_source=cumulocalus&amp;utm_medium=footer&amp;utm_campaign=sister">Lingua Pairs</a> - language memory game</li>
+<li><a href="https://knowdrop.kalmarium.com/?utm_source=cumulocalus&amp;utm_medium=footer&amp;utm_campaign=sister">Knowdrop</a> - daily trivia quiz</li>
+<li><a href="https://tankageddon.kalmarium.com/?utm_source=cumulocalus&amp;utm_medium=footer&amp;utm_campaign=sister">Tankageddon</a> - offline tank shooter</li>
+<li><a href="https://apps.kalmarium.com/?utm_source=cumulocalus&amp;utm_medium=footer">All Kalmarium apps</a></li>
 </ul>
-<p>Lodgekeep is published by Kalmarium Services B.V., the Netherlands. Version 0.1.0 is an early build.</p>
+<p>Cumulocalus is published by Kalmarium Services B.V., the Netherlands. Version 0.2.0 is an early build.</p>
 <p class="tm">Google Play and the Google Play logo are trademarks of Google LLC.</p>
 </div></footer>
 </body>

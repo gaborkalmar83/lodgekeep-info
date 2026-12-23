@@ -1,4 +1,4 @@
-"""Builds the Lodgekeep info site (static HTML for GitHub Pages).
+"""Builds the Cumulocalus info site (static HTML for GitHub Pages).
 
     python build.py          # pre-release: "coming soon" Play button
     python build.py --live   # after the Play listing is live: official Google Play badge
@@ -8,41 +8,38 @@ from datetime import date
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LIVE = "--live" in sys.argv
-SITE = "https://lodgekeep.kalmarium.com"
-NAME = "Lodgekeep"
+SITE = "https://cumulocalus.kalmarium.com"
+NAME = "Cumulocalus"
 EMAIL = "kalmariumservices@gmail.com"
-PKG = "com.kalmarium.lodgekeep"
-TODAY = "2026-12-18"
+PKG = "com.kalmarium.cumulocalus"
+TODAY = "2026-12-23"
 TAGLINE = "Your own AI. On your phone, on your server, under your control."
 PLAY = "https://play.google.com/store/apps/details?id=%s&referrer=utm_source%%3Dwebsite%%26utm_medium%%3Dhero" % PKG
-TITLE = "Lodgekeep - Private AI Chat for Your Own Models"
-DESC = ("Lodgekeep is a private AI chat app: one chat for models on your own server or laptop "
+TITLE = "Cumulocalus - Private AI Chat for Your Own Models"
+DESC = ("Cumulocalus is a private AI chat app: one chat for models on your own server or laptop "
         "(Ollama, LM Studio, llama.cpp, Open WebUI) or a cloud model with your own key.")
 e = lambda s: html.escape(s, quote=True)
 
 FEATURES = [
-    ("One chat for every model", "A single chat screen, whichever model is behind it. Switch between your own server and a cloud provider without changing how you work."),
-    ("Your home network", "Point the app at Ollama, LM Studio, llama.cpp or Open WebUI running on a laptop, desktop or NAS on your local network. Your messages go to that machine and nowhere else."),
-    ("Cloud with your own key", "Prefer a hosted model? Add your own API key for Anthropic or Azure. The key is stored in the Android Keystore, and you pay the provider directly."),
-    ("Models on the phone", "Download a small open model (Apache 2.0, from huggingface.co) and chat with it on the phone itself, with no network. Speed and quality depend on your phone."),
-    ("Share on your network", "Start sharing when you want to: a browser or another app on your Wi-Fi can chat with a model on the phone or on your laptop, through a simple web page or an OpenAI-compatible API, protected by an access code. It is off until you start it."),
-    ("No account", "There is no sign-up and no Lodgekeep server. Chats and settings stay on your device."),
-    ("Free with ads", "Lodgekeep is free and shows ads from Google AdMob. An optional one-time Remove ads purchase is planned through Google Play."),
-]
-PLANNED = [
-    "Voice input and spoken answers",
-    "Web search",
-    "Chatting with your own files",
+    ("One chat for every model", "A single chat screen, whichever model is behind it: a small one on the phone, one on your own server, or a cloud model with your own key. A line under the message box says where your words will go."),
+    ("Your home network", "Point the app at Ollama, LM Studio, llama.cpp or Open WebUI on a laptop, desktop or NAS. Your messages go to that machine."),
+    ("Cloud with your own key", "Add your own API key for Anthropic or Azure. The key is encrypted on the phone, and you pay the provider directly."),
+    ("Encrypted on the phone", "Chats, settings, tasks and logs are encrypted with AES-256. There is no account and no server of ours. One red button erases everything."),
+    ("See what it talks to", "Activity lists every domain and IP address the app's own code reached, for the whole app or one chat, with export. Google's ads and store software cannot be itemised, and the app says so."),
+    ("Tools and tasks", "Connect tool servers (MCP): the model asks before it uses a tool, unless you trust the server. Schedule a question for every hour, day or week."),
+    ("Voice, files and web search", "Dictate or talk hands-free, attach files, and search the web through your own SearXNG server or your own Brave Search key."),
+    ("Share on your network", "A browser on your Wi-Fi can chat through the phone, protected by an access code. It is off until you start it."),
+    ("Free with one small banner", "The banner comes from Google AdMob, uses no advertising ID and is never inside a chat. A one-time purchase, Remove ads, turns it off."),
 ]
 FAQ = [
     ("Can I use the models on my laptop or home server?",
-     "Yes, that is a main purpose of the app. If a server such as Ollama, LM Studio, llama.cpp or Open WebUI is reachable from your phone on the same network, you can add its address in Lodgekeep and chat with the models it runs. You need to set the server up and allow connections from your network yourself."),
-    ("Does Lodgekeep send my chats anywhere?",
-     "Only to the server you configure. With your own LAN server, messages go to that machine. With Anthropic or Azure, they go to that provider using your key, and the provider's terms apply. We run no server that receives your chats and add no analytics of our own. The ads library from Google AdMob collects some device data, described in the privacy policy, but not your message content."),
+     "Yes, that is a main purpose of the app. If a server such as Ollama, LM Studio, llama.cpp or Open WebUI is reachable from your phone on the same network, you can add its address in Cumulocalus and chat with the models it runs. You need to set the server up and allow connections from your network yourself."),
+    ("Does Cumulocalus send my chats anywhere?",
+     "Only to the services you set up. With your own LAN server, messages go to that machine. With Anthropic or Azure, they go to that provider using your key, and the provider's terms apply. We run no server that receives your chats and add no analytics of our own. The ads library from Google AdMob collects some device data, described in the privacy policy, but not your message content."),
     ("What does it cost?",
-     "The app is free and shows ads. A one-time Remove ads purchase is planned. Cloud providers bill you directly for what you use; a model on your own hardware costs only your own electricity."),
+     "The app is free and shows one small ad banner. A one-time Remove ads purchase turns it off. Cloud providers bill you directly for what you use; a model on your own hardware costs only your own electricity."),
     ("Can it run a model on the phone itself?",
-     "Yes, small ones. In Settings you can download a model (a few hundred megabytes to about 2 GB) and chat with it with no network. Small models are quick but make mistakes, and speed depends on your phone. Voice, web search and chatting with files are planned but not available today."),
+     "Yes, small ones. In Settings you can download a model (a few hundred megabytes to about 2 GB) and chat with it with no network. Small models are quick but make mistakes, and speed depends on your phone."),
     ("Are the answers correct?",
      "Not always. AI models can be wrong, out of date or make things up, so check anything important before you rely on it."),
 ]
@@ -107,22 +104,22 @@ def page(title, desc, path, body, extra_head="", h1=True):
 {extra_head}<script defer src="https://overwatch.kalmarium.com/h.js" data-app="lodgekeep"></script>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="mark" href="/">LODGEKEEP</a></div></header>
+<header class="top"><div class="wrap"><a class="mark" href="/">CUMULOCALUS</a></div></header>
 {body}
 </body>
 </html>
 """
 
 def footer():
-    more = "\n".join(f'<li><a href="{u}/?utm_source=lodgekeep&amp;utm_medium=footer&amp;utm_campaign=sister">{e(n)}</a> - {e(d)}</li>' for u, n, d in MORE)
+    more = "\n".join(f'<li><a href="{u}/?utm_source=cumulocalus&amp;utm_medium=footer&amp;utm_campaign=sister">{e(n)}</a> - {e(d)}</li>' for u, n, d in MORE)
     return f"""<footer><div class="wrap">
 <p><a href="/privacy-policy.html">Privacy policy</a> - Contact: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
 <p><strong>More from Kalmarium</strong></p>
 <ul>
 {more}
-<li><a href="https://apps.kalmarium.com/?utm_source=lodgekeep&amp;utm_medium=footer">All Kalmarium apps</a></li>
+<li><a href="https://apps.kalmarium.com/?utm_source=cumulocalus&amp;utm_medium=footer">All Kalmarium apps</a></li>
 </ul>
-<p>Lodgekeep is published by Kalmarium Services B.V., the Netherlands. Version 0.1.0 is an early build.</p>
+<p>Cumulocalus is published by Kalmarium Services B.V., the Netherlands. Version 0.2.0 is an early build.</p>
 <p class="tm">Google Play and the Google Play logo are trademarks of Google LLC.</p>
 </div></footer>"""
 
@@ -141,17 +138,16 @@ def index():
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
     ld += '<script type="application/ld+json">\n' + json.dumps(faqld, indent=1) + "\n</script>\n"
     if LIVE:
-        btn = f'<a class="badge" href="{e(PLAY)}" aria-label="Get it on Google Play: Lodgekeep" rel="noopener"><img src="/img/google-play-badge.png" alt="Get it on Google Play" width="188" height="56"></a>'
+        btn = f'<a class="badge" href="{e(PLAY)}" aria-label="Get it on Google Play: Cumulocalus" rel="noopener"><img src="/img/google-play-badge.png" alt="Get it on Google Play" width="188" height="56"></a>'
         note = ""
     else:
         btn = f'<a class="btn soon" href="{e(PLAY)}" rel="noopener">Coming soon to Google Play</a>'
-        note = '<p class="note">Version 0.1.0 is an early build for Android.</p>'
+        note = '<p class="note">Version 0.2.0 is an early build for Android.</p>'
     feats = "\n".join(f"<li><strong>{e(t)}</strong><span>{e(d)}</span></li>" for t, d in FEATURES)
-    planned = "\n".join(f"<li>{e(p)}</li>" for p in PLANNED)
     faq = "\n".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in FAQ)
     body = f"""<main>
 <div class="hero"><div class="wrap">
-<h1>Lodgekeep - Private AI Chat</h1>
+<h1>Cumulocalus - Private AI Chat</h1>
 <p class="lead">{e(TAGLINE)}</p>
 <p>{btn}</p>
 {note}
@@ -160,11 +156,6 @@ def index():
 <ul class="grid">
 {feats}
 </ul></div></section>
-<section><div class="wrap"><h2>On the roadmap</h2>
-<div class="planned"><p>These are planned and not available in version 0.1.0:</p>
-<ul>
-{planned}
-</ul></div></div></section>
 <section><div class="wrap"><h2>Questions</h2>
 {faq}
 </div></section>
@@ -174,43 +165,55 @@ def index():
 
 def privacy():
     body = f"""<main><div class="wrap" style="padding-top:2rem;padding-bottom:1rem">
-<h1>Lodgekeep - Privacy Policy</h1>
-<p>Last updated: {TODAY}. Applies to Lodgekeep for Android, version 0.1.0 and later.</p>
-<p><strong>Who we are.</strong> Lodgekeep is published by Kalmarium Services B.V., the Netherlands ("we"). Contact: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+<h1>Cumulocalus - Privacy Policy</h1>
+<p>Last updated: {TODAY}. Applies to Cumulocalus for Android, version 0.2.0 and later.</p>
+<p><strong>Who we are.</strong> Cumulocalus is published by Kalmarium Services B.V., the Netherlands ("we"). Contact: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 
 <h2>1. Summary</h2>
-<p>Lodgekeep has no accounts and we run no server that receives your chats. Your chats and settings stay on your device. The app sends your messages only to the model you choose: a model running on the phone itself, your own machine on your local network, or a cloud provider (Anthropic or Azure) using your own API key. The free version shows ads from Google AdMob, which collects some device data but not the content of your messages.</p>
+<p>Cumulocalus has no accounts, and we run no server that receives your chats. What you write is stored encrypted on your device and is sent only to the models, search services and tool servers you set up yourself. The free version shows a small banner from Google AdMob, which receives some device data but never your messages. The app has no analytics of our own.</p>
 
 <h2>2. Data that stays on your device</h2>
-<p>Your conversations, the list of servers you configure and your settings are stored on your phone. API keys are stored in the Android Keystore. Uninstalling the app removes this data from the device. If Android backup is switched on for your phone, Android may include app data in your Google backup.</p>
+<p>Chats, settings, saved prompts, tasks, crash reports and the activity log are stored on your phone only, encrypted with AES-256. The key is protected by the Android Keystore. API keys and access tokens are encrypted separately with their own key. Downloaded models are public files and are not encrypted. The app is excluded from Android cloud backup and from transfer to a new phone.</p>
+<p>The activity log keeps, for 30 days, which address the app contacted, when, for what purpose and how many bytes were sent. It never holds the content. It covers requests made by the app's own code, not those of the Google software for ads and purchases, and it leaves the phone only if you export it. Exported files are not encrypted.</p>
 
 <h2>3. Data that leaves your device</h2>
-<h3>Messages to the servers you choose</h3>
-<p>When you send a message, the app sends it, with the conversation so far, to the server you selected. We do not choose or add any destination ourselves. If you select a server on your own network (for example Ollama, LM Studio, llama.cpp or Open WebUI), the data goes to that machine and its owner, usually you. If you select Anthropic or Azure with your own API key, the data goes to that provider and is handled under that provider's terms and privacy policy. Please read them before use. We do not receive a copy.</p>
+<h3>Messages to the models you choose</h3>
+<p>When you send a message, the app sends it, with the conversation so far and any file text you attached, to the model you selected. A model on the phone receives it without any network. A server on your own network (for example Ollama, LM Studio, llama.cpp or Open WebUI) receives it on that machine. Anthropic or Azure receives it under your own API key and under that provider's terms and privacy policy. We do not receive a copy.</p>
+<h3>Web search</h3>
+<p>Off until you set it up. When it is switched on, the text of your question goes to the search service you chose: your own SearXNG server, or Brave Search with your own key.</p>
+<h3>Tool servers</h3>
+<p>If you add a tool server (MCP), the model can ask it to do something. What is sent is written by the model and can contain words from your chat. The app asks you each time, unless you mark that server as trusted.</p>
+<h3>Scheduled tasks</h3>
+<p>A task you create sends its question at the time you set, also while the app is closed, to the model, search service and trusted tool servers you chose for it.</p>
 <h3>Model downloads</h3>
-<p>If you tap Download for a model on the phone, the app fetches that file from huggingface.co. Like any web request, it carries your network address; no chat text, account or device id is sent. The file is checked against its published size and fingerprint and stored in the app's private folder, and you can delete it in the app.</p>
+<p>If you tap Download for a model, the app fetches that file from huggingface.co. Like any web request, it carries your network address. No chat text, account or device id is sent.</p>
+<h3>Voice</h3>
+<p>The microphone is used only for dictation and voice mode, after you tap a button. With downloaded speech models, audio is processed on the phone and is not stored. Without them, the speech service of your phone is used, on most phones from Google, which may send audio to its provider. We never receive audio.</p>
 <h3>Share on my network</h3>
-<p>Sharing is off until you start it. While it runs, the phone answers requests that carry the access code, from this phone only or from devices on your local network, as you choose. Messages pass between the phone and the device you let in. Nothing goes to us. The connection is plain http inside your network, so do not share on public Wi-Fi. Cloud keys are never shared. Sharing stops when you stop it or close the app process.</p>
+<p>Sharing is off until you start it. While it runs, the phone answers requests that carry the access code, from this phone only or from devices on your local network, as you choose. Messages pass between the phone and the device you let in, and nothing goes to us. Chats made in that browser are stored in that browser. Do not share on public Wi-Fi.</p>
 <h3>Advertising</h3>
-<p>Ads are served by Google AdMob. Google receives your advertising ID, device information (such as model, operating system version and app version), approximate location derived from your network address, and how you interact with ads. It does not receive the content of your messages. In the EEA, the UK and Switzerland you are asked for consent through Google's consent message before personalised ads are used, and you can change your choice later in the app's privacy options. You can also reset or delete your advertising ID in Android settings. A one-time Remove ads purchase is planned; it will remove ads and this data use. Google's policy: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</p>
+<p>The free version shows ads from Google AdMob. The app does not use the Android advertising ID and always asks for ads that are not based on you. Google still receives your network address and the approximate location derived from it, device information, an app-level identifier, and how you interact with ads, to show ads, limit their number and prevent fraud. It does not receive your messages. Where the law requires it, you are asked for consent first, and you can change your choice in the app's settings. The one-time Remove ads purchase stops the ads and this data use. Google's policy: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</p>
 <h3>Purchases</h3>
-<p>When the Remove ads purchase is offered, it is processed by Google Play. We never see your payment details, only confirmation that the purchase exists.</p>
+<p>Remove ads is processed by Google Play. We never see your payment details, only that the purchase exists.</p>
+<h3>Reports you send us</h3>
+<p>You can report an AI answer or send a problem report. Your own mail app opens with the text filled in, and nothing is sent until you send the mail. A report of an answer holds your reason, your note, the model name and that one answer. A problem report holds the app version, device model, the last crash and a short technical log, without chat text or keys. We use these mails only to handle your report and delete them when that is done.</p>
 
 <h2>4. AI transparency</h2>
-<p>Answers in Lodgekeep are generated by the AI model you connect, not by us. They can be wrong, out of date or invented, and should not replace professional advice. Check anything important. Which model answers depends entirely on the server you configure.</p>
+<p>Answers are generated by the AI model you choose, not by us. They can be wrong, out of date or invented, and should not replace professional advice. Check anything important. Every answer has a report button.</p>
 
 <h2>5. Permissions</h2>
 <ul>
-<li>Network access: to reach the servers you configure and to load ads.</li>
-<li>Network state: to check whether a connection is available.</li>
-<li>Foreground service and notifications: while you share on your network, a notification shows that it is on and lets you stop it.</li>
+<li>Network access and network state: to reach the services you set up, ads and purchases.</li>
+<li>Microphone: dictation and voice mode, only after you tap the button.</li>
+<li>Notifications and foreground service: to show that sharing is on, and to tell you a task is ready. The notification never shows the answer.</li>
+<li>Start after restart and keep awake: so scheduled tasks still run.</li>
 </ul>
 
 <h2>6. Children</h2>
-<p>Lodgekeep is not directed at children under 16 and we do not knowingly collect their data.</p>
+<p>Cumulocalus is meant for adults. It is not directed at children, and we do not knowingly collect their data.</p>
 
 <h2>7. Your rights and deleting data</h2>
-<p>We hold no personal data about you on our servers. Uninstalling the app removes the data stored on your device. Under the GDPR you may ask us about access, correction or deletion at <a href="mailto:{EMAIL}">{EMAIL}</a>. For data held by Google or by the AI provider you chose, use their account controls.</p>
+<p>Erase everything in Settings, or uninstalling the app, removes what is stored on your device. Apart from mails you send us, we hold no personal data about you. Under the GDPR you may ask us about access, correction or deletion at <a href="mailto:{EMAIL}">{EMAIL}</a>, and you may complain to your data protection authority. For data held by Google or by a provider you chose, use their account controls.</p>
 
 <h2>8. Website visits</h2>
 <p>This website counts page views with a cookie-free script that stores nothing on your device and sends only the page address, the referring website and the country (derived from your network address, which is not kept). It is switched off if your browser sends Do Not Track.</p>
@@ -219,7 +222,7 @@ def privacy():
 <p>We update this page when the app changes what it does with data. The date at the top shows the latest version.</p>
 </div></main>
 {footer()}"""
-    return page("Lodgekeep - Privacy Policy", "Privacy policy for Lodgekeep, a private AI chat app by Kalmarium Services B.V.: no accounts, chats stay on your device, ads from Google AdMob.", "/privacy-policy.html", body)
+    return page("Cumulocalus - Privacy Policy", "Privacy policy for Cumulocalus, a private AI chat app by Kalmarium Services B.V.: no accounts, chats stay on your device, ads from Google AdMob.", "/privacy-policy.html", body)
 
 def write(name, text):
     with open(os.path.join(HERE, name), "w", encoding="utf-8", newline="\n") as f:
@@ -236,5 +239,5 @@ write("sitemap.xml", f"""<?xml version="1.0" encoding="UTF-8"?>
 </urlset>
 """)
 write(".nojekyll", "")
-write("404.html", page("Page not found - Lodgekeep", "The page you asked for does not exist on the Lodgekeep site.", "/404.html",
-      '<main><div class="wrap" style="padding:3rem 1.25rem"><h1>Page not found</h1><p><a href="/">Back to Lodgekeep</a></p></div></main>'))
+write("404.html", page("Page not found - Cumulocalus", "The page you asked for does not exist on the Cumulocalus site.", "/404.html",
+      '<main><div class="wrap" style="padding:3rem 1.25rem"><h1>Page not found</h1><p><a href="/">Back to Cumulocalus</a></p></div></main>'))

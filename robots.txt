@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lodgekeep.kalmarium.com/sitemap.xml
+Sitemap: https://cumulocalus.kalmarium.com/sitemap.xml
