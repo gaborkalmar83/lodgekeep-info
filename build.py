@@ -16,7 +16,7 @@ TODAY = "2026-12-23"
 TAGLINE = "Your own AI. On your phone, on your server, under your control."
 PLAY = "https://play.google.com/store/apps/details?id=%s&referrer=utm_source%%3Dwebsite%%26utm_medium%%3Dhero" % PKG
 TITLE = "Cumulocalus - Private AI Chat for Your Own Models"
-DESC = ("Cumulocalus is a private AI chat app: one chat for models on your own server or laptop "
+DESC = ("Cumulocalus is a private AI chat app: one chat for models on your own server or PC "
         "(Ollama, LM Studio, llama.cpp, Open WebUI) or a cloud model with your own key.")
 e = lambda s: html.escape(s, quote=True)
 
@@ -128,7 +128,7 @@ def index():
         "@context": "https://schema.org", "@type": "MobileApplication", "@id": SITE + "/#app",
         "name": NAME, "operatingSystem": "Android", "applicationCategory": "CommunicationApplication",
         "description": DESC, "url": SITE + "/",
-        "installUrl": "https://play.google.com/store/apps/details?id=" + PKG,
+        **({"installUrl": "https://play.google.com/store/apps/details?id=" + PKG} if LIVE else {}),
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
         "publisher": {"@type": "Organization", "@id": "https://apps.kalmarium.com/#org", "name": "Kalmarium Services", "url": "https://apps.kalmarium.com/"},
     }
@@ -141,7 +141,7 @@ def index():
         btn = f'<a class="badge" href="{e(PLAY)}" aria-label="Get it on Google Play: Cumulocalus" rel="noopener"><img src="/img/google-play-badge.png" alt="Get it on Google Play" width="188" height="56"></a>'
         note = ""
     else:
-        btn = f'<a class="btn soon" href="{e(PLAY)}" rel="noopener">Coming soon to Google Play</a>'
+        btn = '<span class="btn soon">Coming soon to Google Play</span>'
         note = '<p class="note">Version 0.2.0 is an early build for Android.</p>'
     feats = "\n".join(f"<li><strong>{e(t)}</strong><span>{e(d)}</span></li>" for t, d in FEATURES)
     faq = "\n".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in FAQ)
@@ -229,7 +229,7 @@ def write(name, text):
         f.write(text)
 
 write("index.html", index())
-write("privacy-policy.html", privacy())
+# privacy-policy.html is edited by hand since the iPhone text was added (2026-12-23); privacy() is older. Do not write it.
 write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 write("app-ads.txt", "google.com, pub-6479185943494314, DIRECT, f08c47fec0942fa0\n")
 write("sitemap.xml", f"""<?xml version="1.0" encoding="UTF-8"?>
