@@ -21,15 +21,16 @@ DESC = ("Cumulocalus is a private AI chat app: one chat for models on your own s
 e = lambda s: html.escape(s, quote=True)
 
 FEATURES = [
-    ("One chat for every model", "A single chat screen, whichever model is behind it: a small one on the phone, one on your own server, or a cloud model with your own key. A line under the message box says where your words will go."),
-    ("Your home network", "Point the app at Ollama, LM Studio, llama.cpp or Open WebUI on a laptop, desktop or NAS. Your messages go to that machine."),
-    ("Cloud with your own key", "Add your own API key for Anthropic or Azure. The key is encrypted on the phone, and you pay the provider directly."),
-    ("Encrypted on the phone", "Chats, settings, tasks and logs are encrypted with AES-256. There is no account and no server of ours. One red button erases everything."),
-    ("See what it talks to", "Activity lists every domain and IP address the app's own code reached, for the whole app or one chat, with export. Google's ads and store software cannot be itemised, and the app says so."),
-    ("Tools and tasks", "Connect tool servers (MCP): the model asks before it uses a tool, unless you trust the server. Schedule a question for every hour, day or week."),
-    ("Voice, files and web search", "Dictate or talk hands-free, attach files, and search the web through your own SearXNG server or your own Brave Search key."),
-    ("Share on your network", "A browser on your Wi-Fi can chat through the phone, protected by an access code. It is off until you start it."),
-    ("Free with one small banner", "The banner comes from Google AdMob, uses no advertising ID and is never inside a chat. A one-time purchase, Remove ads, turns it off."),
+    ('One chat for every model', 'A single chat screen, whichever model is behind it: a small one on the phone, one on your own server, or a cloud model with your own key. A line under the message box says where your words will go.'),
+    ('Your home network', 'Point the app at Ollama, LM Studio, llama.cpp or Open WebUI on a laptop, desktop or NAS. Your messages go to that machine.'),
+    ('Cloud with your own key', 'Add your own API key for Anthropic or Azure. The key is encrypted on the phone, and you pay the provider directly.'),
+    ('Encrypted on the phone', 'Chats, settings, tasks and logs are encrypted with AES-256. There is no account and no server of ours. One red button erases everything.'),
+    ('See what it talks to', "Activity lists every domain and IP address the app's own code reached, for the whole app or one chat, with export. Google's ads and store software cannot be itemised, and the app says so."),
+    ('Tools and tasks', 'Connect tool servers (MCP): the model asks before it uses a tool, unless you trust the server. Schedule a question for every hour, day or week.'),
+    ('Voice, files and web search', 'Dictate or talk hands-free, attach files, and search the web: built in without an account, or through a service you choose.'),
+    ('Share on your network', 'A browser on your Wi-Fi can chat through the phone, encrypted, after you approve it. It is off until you start it.'),
+    ('Your chats on all your devices', 'Start on the phone and go on on the laptop. Chats go straight between your own devices, encrypted, with no cloud in between. You can switch it off.'),
+    ('Free with one small banner', 'The banner comes from Google AdMob, uses no advertising ID and is never inside a chat. A one-time purchase, Remove ads, turns it off.'),
 ]
 FAQ = [
     ("Can I use the models on my laptop or home server?",
@@ -71,6 +72,7 @@ h1{font-size:clamp(1.9rem,6vw,2.7rem);line-height:1.15;margin:0 0 1rem;letter-sp
 .note{font-size:.9rem;color:var(--muted);margin:.8rem 0 0}
 section{padding:2.2rem 0;border-bottom:1px solid var(--line)}
 h2{font-size:1.3rem;margin:0 0 1rem}
+.shots{display:flex;gap:14px;overflow-x:auto;padding:4px 0 14px;scroll-snap-type:x proximity}.shots img{flex:0 0 auto;width:220px;height:440px;border-radius:14px;border:1px solid var(--line);scroll-snap-align:start}
 .grid{display:grid;gap:0;margin:0;padding:0;list-style:none}
 .grid li{padding:.9rem 0;border-top:1px solid var(--line)}.grid li:first-child{border-top:0;padding-top:0}
 .grid strong{display:block}.grid span{color:var(--muted)}
@@ -119,9 +121,11 @@ def footer():
 {more}
 <li><a href="https://apps.kalmarium.com/?utm_source=cumulocalus&amp;utm_medium=footer">All Kalmarium apps</a></li>
 </ul>
-<p>Cumulocalus is published by Kalmarium Services B.V., the Netherlands. Version 0.2.0 is an early build.</p>
+<p>Cumulocalus is published by Kalmarium Services B.V., the Netherlands. Version 0.5.0.</p>
 <p class="tm">Google Play and the Google Play logo are trademarks of Google LLC.</p>
 </div></footer>"""
+
+SHOTS = ['A chat that summarises a lease, with sources', 'The activity page lists every request the app made', 'A tool asks for permission before it runs', 'The list of chats with search and folders', 'Tasks that ask a question at a set time']
 
 def index():
     jsonld = {
@@ -139,12 +143,13 @@ def index():
     ld += '<script type="application/ld+json">\n' + json.dumps(faqld, indent=1) + "\n</script>\n"
     if LIVE:
         btn = f'<a class="badge" href="{e(PLAY)}" aria-label="Get it on Google Play: Cumulocalus" rel="noopener"><img src="/img/google-play-badge.png" alt="Get it on Google Play" width="188" height="56"></a>'
-        note = ""
+        note = '<p class="note">For Android 8 and later. An early app: version 0.5.0.</p>'
     else:
         btn = '<span class="btn soon">Coming soon to Google Play</span>'
         note = '<p class="note">Version 0.2.0 is an early build for Android.</p>'
     feats = "\n".join(f"<li><strong>{e(t)}</strong><span>{e(d)}</span></li>" for t, d in FEATURES)
     faq = "\n".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in FAQ)
+    shots = "\n".join(f'<img src="/shots/{n}.webp" width="480" height="960" alt="{e(a)}" loading="lazy">' for n, a in enumerate(SHOTS, 1))
     body = f"""<main>
 <div class="hero"><div class="wrap">
 <h1>Cumulocalus - Private AI Chat</h1>
@@ -152,6 +157,10 @@ def index():
 <p>{btn}</p>
 {note}
 </div></div>
+<section><div class="wrap"><h2>Screenshots</h2>
+<div class="shots" tabindex="0" role="region" aria-label="Screenshots of Cumulocalus">
+{shots}
+</div></div></section>
 <section><div class="wrap"><h2>What it does</h2>
 <ul class="grid">
 {feats}
