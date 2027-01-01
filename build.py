@@ -233,7 +233,14 @@ def privacy():
 {footer()}"""
     return page("Cumulocalus - Privacy Policy", "Privacy policy for Cumulocalus, a private AI chat app by Kalmarium Services B.V.: no accounts, chats stay on your device, ads from Google AdMob.", "/privacy-policy.html", body)
 
+# promo video
+PROMO = '<!-- promo-video --><section class="promo-video" itemscope itemtype="https://schema.org/VideoObject" style="max-width:46rem;margin:2rem auto;padding:0 1rem;box-sizing:border-box;min-width:0"><meta itemprop="name" content="Cumulocalus: Private chat with your own AI models"><meta itemprop="description" content="Cumulocalus is an AI chat app where you choose where the answers come from: a model on your home network, your own Anthropic or Azure OpenAI key, or a small model that runs on the phone. A line under the message box says where your words will go before you send them, and the Activity page lists every address the app&#x27;s own code reached. Chats, settings and logs are encrypted on the phone. The app does not include a model: you connect one or download a small one from inside the app."><meta itemprop="thumbnailUrl" content="https://cumulocalus.kalmarium.com/promo.webp"><meta itemprop="contentUrl" content="https://cumulocalus.kalmarium.com/promo.mp4"><meta itemprop="uploadDate" content="2027-01-01T12:00:00+01:00"><meta itemprop="duration" content="PT30S"><h2>Watch the video</h2><video controls playsinline preload="none" poster="promo.webp" width="1280" height="720" aria-label="Cumulocalus: Private chat with your own AI models" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#000"><source src="promo.mp4" type="video/mp4"></video></section><!-- /promo-video -->\n'
+PROMO_BEFORE = '<section><div class="wrap"><h2>Screenshots</h2>'
+
+
 def write(name, text):
+    if name == "index.html" and PROMO not in text:
+        text = text.replace(PROMO_BEFORE, PROMO + PROMO_BEFORE, 1)
     with open(os.path.join(HERE, name), "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
 
